@@ -1,0 +1,157 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    text-align: center;
+    overflow-x: hidden;
+    color: white;
+}
+
+.title {
+    margin-top: 40px;
+    font-size: 38px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.8);
+}
+
+/* HEART SECTION */
+.heart-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.side-decor {
+    font-size: 28px;
+    line-height: 50px;
+    animation: floatDecor 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatDecor {
+    from { transform: translateY(0px); }
+    to { transform: translateY(15px); }
+}
+
+.heart-gallery {
+    width: 420px;
+    height: 380px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    clip-path: path("M210 370 L30 190 A95 95 0 1 1 210 110 A95 95 0 1 1 390 190 Z");
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 10px #ff4d6d); }
+    to { filter: drop-shadow(0 0 25px #ff1e56); }
+}
+
+.heart-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BUTTON */
+.love-btn, .hug-btn {
+    margin-top: 25px;
+    padding: 14px 30px;
+    font-size: 16px;
+    background: #ff4d6d;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.love-btn:hover, .hug-btn:hover {
+    background: #ff1e56;
+    transform: scale(1.05);
+}
+
+/* POPUP */
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    padding: 25px;
+    border-radius: 20px;
+    width: 320px;
+}
+
+.popup-img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.close {
+    float: right;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* TIMELINE */
+.event {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.event-img {
+    width: 200px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,77,109,0.6);
+}
+
+section {
+    padding: 80px 20px;
+}
+
+.love-letter {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+}
+
+.ending {
+    background: linear-gradient(135deg, #ff4d6d, #ff1e56);
+}
+
+/* SCROLL */
+.hidden-section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FLOATING HEART */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
